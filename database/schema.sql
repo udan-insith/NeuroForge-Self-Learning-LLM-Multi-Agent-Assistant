@@ -15,3 +15,13 @@ CREATE TABLE IF NOT EXISTS conversations (
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS messages (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    conversation_id INTEGER NOT NULL,
+    sender          TEXT NOT NULL CHECK (sender IN ('user', 'assistant', 'system')),
+    content         TEXT NOT NULL,
+    agent_trace     TEXT,               -- nullable JSON: [{agent, status, output, duration_ms}, ...]
+    timestamp       TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
+);
