@@ -1,0 +1,43 @@
+# ============================================================
+# NeuroForge AI Engine -- Python dependencies
+# ============================================================
+# Install into a virtual environment:
+#   python -m venv venv
+#   source venv/bin/activate        (Windows: venv\Scripts\activate)
+#   pip install -r requirements.txt
+# ============================================================
+
+# --- Web framework -------------------------------------------------
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9        # required by FastAPI for file uploads
+pydantic==2.9.2
+
+# --- Local LLM access ------------------------------------------------
+# We call Ollama's local REST API (http://localhost:11434) rather than
+# loading raw weights through transformers/torch in-process. This is
+# the recommended path: Ollama handles quantization, GPU offload, and
+# model swapping for you, and keeps the FastAPI process lightweight.
+ollama==0.3.3
+
+# torch + transformers + sentence-transformers are kept for two things
+# that Ollama does NOT do well: generating our own embeddings locally
+# (sentence-transformers) and, optionally, running a model directly
+# in-process later if you want finer control than Ollama exposes.
+torch==2.4.1
+transformers==4.44.2
+sentence-transformers==3.1.1
+
+# --- RAG / vector search ---------------------------------------------
+faiss-cpu==1.8.0.post1
+chromadb==0.5.5                # optional alternative to FAISS -- pick one in vector_store.py
+
+# --- Document processing ----------------------------------------------
+pypdf==4.3.1
+markdown-it-py==3.0.0
+
+# --- Persistence / utils ------------------------------------------------
+sqlalchemy==2.0.35             # thin ORM layer over the shared SQLite file
+python-dotenv==1.0.1
+httpx==0.27.2
+numpy==1.26.4
