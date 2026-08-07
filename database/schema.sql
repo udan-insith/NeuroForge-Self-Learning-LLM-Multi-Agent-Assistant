@@ -25,3 +25,14 @@ CREATE TABLE IF NOT EXISTS messages (
     timestamp       TEXT NOT NULL DEFAULT (datetime('now')),
     FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
 );
+
+
+CREATE TABLE IF NOT EXISTS memory (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id     INTEGER NOT NULL,
+    information TEXT NOT NULL,
+    embedding   TEXT,                   -- JSON array, e.g. "[0.021, -0.114, ...]"
+    category    TEXT DEFAULT 'fact' CHECK (category IN ('fact', 'preference', 'context')),
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
